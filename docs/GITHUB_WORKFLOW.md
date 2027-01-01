@@ -1,100 +1,104 @@
-# GitHub Collaboration Guide (Beginner-to-Pro Playbook)
+# GitHub Collaboration Playbook (Beginner-to-Pro)
 
-Both teammates follow this exact workflow on **every single task** so nobody breaks `main`, nobody duplicates work, and both learn real team engineering habits.
-
----
-
-## 1. Golden Rules
-1. **Never push or commit directly to `main`.** (`main` must always work.)
-2. **One Issue = One Branch = One Pull Request.**
-3. **Never touch your teammate’s folder** (`/backend` vs `/frontend`).
-4. **Always check [TASKS.md](../TASKS.md)** before starting a task.
+> **Golden Rules:** Never push to `main` • One Issue = One Branch = One PR • Stay inside your folder (`/backend` vs `/frontend`) • Never merge your own PR.
 
 ---
 
-## 2. One-Time Setup (Day 1)
-1. **Repo Owner** creates an empty repo on GitHub, pushes the starter files to `main`, invites **Collaborator** under *Settings → Collaborators*, and protects `main` under *Settings → Branches → Require a pull request before merging*.
-2. **Collaborator** clones the repo:
+## 1. Phase 0 — One-Time Day-1 Setup
+
+### Repo Owner (`@jiroz85`) Checklist
+1. Push starter docs to `main` at `https://github.com/jiroz85/lost-and-found.git`.
+2. **Invite Collaborator:** GitHub Repo → **Settings → Collaborators → Add people** → enter your teammate's GitHub username.
+3. **Protect `main`:** Repo → **Settings → Rules → Rulesets** (or **Branches → Add branch protection rule**) for `main`:
+   * Enable **Require a pull request before merging**
+   * Enable **Require approvals (1)**
+4. **Create Issues `#1`–`#8`:** Under **Issues → New issue**, create Issues matching [TASKS.md](../TASKS.md) so each task has a trackable `#id`.
+
+### Collaborator (Frontend Owner) Checklist
+1. Open GitHub / email and **Accept** the collaborator invitation (you can clone without accepting, but you **cannot** push branches or review PRs until you accept).
+2. Clone the repo and enter the folder:
    ```powershell
-   git clone https://github.com/YOUR_USERNAME/lost-and-found.git
+   git clone https://github.com/jiroz85/lost-and-found.git
    cd lost-and-found
    ```
-3. Verify your Git identity is set:
+3. Set your Git identity (if not already set):
    ```powershell
-   git config user.name
-   git config user.email
+   git config user.name "Your Name"
+   git config user.email "your-github-email@example.com"
    ```
 
 ---
 
-## 3. Daily Loop (Repeat for Every Issue)
+## 2. Daily Feature Loop (Repeat for Every Issue)
 
-### Step 1: Pick an Issue
-* Open GitHub Issues (and check `TASKS.md`).
-* Assign the Issue to yourself so your teammate knows it's taken.
+### Step 1 — Claim the Issue
+* Check [TASKS.md](../TASKS.md) and **GitHub Issues**.
+* Open your Issue on GitHub and click **Assign yourself** so your teammate sees it is taken.
 
-### Step 2: Sync `main` and Create a Feature Branch
+### Step 2 — Sync `main` & Create Your Branch
+Always branch from the latest `main`:
 ```powershell
 git checkout main
 git pull origin main
-git checkout -b feat/your-short-task-name
+git checkout -b feat/your-short-name
 ```
-* Branch prefixes:
-  * `feat/...` for a new feature (e.g., `feat/items-endpoints`)
-  * `fix/...` for a bug fix (e.g., `fix/claim-attempt-count`)
-  * `docs/...` for documentation updates (e.g., `docs/lock-stack-and-roles`)
+* Use exact branch names from [TASKS.md](../TASKS.md) (`docs/...`, `feat/...`, `fix/...`).
 
-### Step 3: Code & Test Locally
-* Only edit files inside your owned folder (unless the Issue explicitly says `shared`).
-* Run the app/tests locally to verify there are no crashes or syntax errors.
-* Run `git status` to verify you didn't accidentally touch `.env`, DB files, or your teammate's folder.
+### Step 3 — Build & Verify Locally
+* Edit **only** files in your assigned folder (`/backend` or `/frontend`) unless working on a shared Issue (`#1`, `#8`).
+* Verify your code runs cleanly and matches [docs/api-contract.md](./api-contract.md).
+* Inspect changed files before staging:
+  ```powershell
+  git status
+  ```
+  *(Confirm no `.env`, `node_modules/`, `.venv/`, `*.sqlite`/`*.db`, or teammate files appear.)*
 
-### Step 4: Commit Cleanly
+### Step 4 — Commit & Push Your Branch
 ```powershell
 git add .
-git commit -m "feat: implement create and search items endpoints"
+git commit -m "feat: short description of what you built"
+git push -u origin feat/your-short-name
 ```
-Use clean prefixes: `feat:`, `fix:`, `docs:`, `chore:`.
+* Commit prefixes: `feat:` (new feature), `fix:` (bug fix), `docs:` (docs), `chore:` (setup/config).
 
-### Step 5: Push & Open a Pull Request (PR)
-```powershell
-git push -u origin feat/your-short-task-name
-```
-1. Go to GitHub → click **Compare & pull request**.
-2. Target branch must be **`main`**.
-3. Fill out the PR template checklist and write `Closes #<issue-number>` in the description.
+### Step 5 — Open a Pull Request (PR)
+1. On GitHub, click **Compare & pull request**.
+2. Confirm base branch is **`main`** ← compare branch is your `feat/...` branch.
+3. Fill out the PR checklist and write `Closes #<issue-number>` in the description.
+4. Request your teammate under **Reviewers** (right sidebar).
 
-### Step 6: Peer Review & Merge (Crucial!)
-* **Do NOT merge your own PR.** Wait for your teammate to review it.
-* **Reviewer checks:**
-  1. Did they stay in their assigned folder?
-  2. Does it match `docs/api-contract.md`?
-  3. Are `secret_answer`, `contact_info`, and `manage_token` kept hidden on public routes?
-  4. Leave at least **1 helpful comment or approval**, then click **Merge pull request** and **Delete branch**.
+### Step 6 — Peer Review & Merge (Teammate Action)
+* **Reviewer checks on GitHub ("Files changed" tab):**
+  1. Only the right folder (`/backend` or `/frontend`) was modified.
+  2. Endpoints/payloads match [docs/api-contract.md](./api-contract.md).
+  3. Zero public PII leaks (`secret_answer`, `contact_info`, `finder_contact`, `manage_token`).
+* Optional: test the PR branch locally before approving:
+  ```powershell
+  git fetch origin
+  git checkout feat/teammate-branch
+  ```
+* Click **Review changes → Approve** (leave at least 1 helpful comment), then **Merge pull request → Delete branch**.
 
-### Step 7: Sync Again Locally
+### Step 7 — Sync Local Repo Before Next Issue
 Both teammates run:
 ```powershell
 git checkout main
 git pull origin main
+git branch -d feat/your-merged-branch
 ```
-Before starting the next Issue!
 
 ---
 
-## 4. What If You Get a Merge Conflict?
-Don't panic—it just means two branches edited the same lines (usually in shared files like `TASKS.md`).
-1. Run:
-   ```powershell
-   git checkout main
-   git pull origin main
-   git checkout feat/your-branch
-   git merge main
-   ```
-2. Open the conflicted file—Git marks the conflicting block with `<<<<<<<`, `=======`, `>>>>>>>`.
-3. Keep the correct combined lines, delete the conflict markers, then run:
-   ```powershell
-   git add .
-   git commit -m "chore: resolve merge conflict with main"
-   git push
-   ```
+## 3. Handling Merge Conflicts (If Both Edited Same Lines)
+```powershell
+git checkout main
+git pull origin main
+git checkout feat/your-branch
+git merge main
+```
+Open the conflicted file, remove `<<<<<<<`, `=======`, `>>>>>>>` keeping the right combined lines, then:
+```powershell
+git add .
+git commit -m "chore: resolve merge conflict with main"
+git push
+```

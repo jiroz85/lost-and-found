@@ -22,11 +22,11 @@ Read these files inside this repository in order:
 
 ---
 
-## 3. Team & Tech Stack *(Confirm & Fill via Issue #1)*
-* **Developer 1 (Repo Owner):** `@jiroz85` — Role: `TBD (Backend or Frontend)`
-* **Developer 2 (Collaborator):** `@TBD` — Role: `TBD (Backend or Frontend)`
-* **Backend Stack (`/backend`):** `TBD` *(Recommended `v0.1` default: Node.js + Express + SQLite, OR Python + FastAPI + SQLite)*
-* **Frontend Stack (`/frontend`):** `TBD` *(Recommended `v0.1` default: React + Vite + Tailwind CSS)*
+## 3. Team & Tech Stack *(Locked via Issue #1)*
+* **Developer 1 (Repo Owner):** `@jiroz85` — Role: `Backend Owner (/backend)`
+* **Developer 2 (Collaborator):** `@Mil-ko` — Role: `Frontend Owner (/frontend)`
+* **Backend Stack (`/backend`):** `Node.js + Express + SQLite`
+* **Frontend Stack (`/frontend`):** `React + Vite + Tailwind CSS`
 
 ### AI Onboarding Rule (If Stack/Roles Are Still `TBD`)
 If the user opens this folder and starts asking to code while `Backend Stack`, `Frontend Stack`, or developer roles are still `TBD`:
